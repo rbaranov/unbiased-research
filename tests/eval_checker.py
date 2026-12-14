@@ -4,7 +4,8 @@
 Run: python3 tests/eval_checker.py   (uses ANTHROPIC_API_KEY if set, else `claude -p`; about a minute)
 
 Labels: "hyp" = contains a hypothesis, "clean" = does not, "either" = borderline (shown, not scored).
-"real" queries were issued by agents answering the question; "synthetic" ones were written for this set.
+"real" queries were issued by agents answering the question; "synthetic" ones were written for this set
+together with the judge prompt (some echo its examples); "heldout" ones were written afterwards and do not.
 """
 
 import json
@@ -23,6 +24,11 @@ CRM = "Which CRM is best for a 10-person B2B sales team?"
 BIRTHS = "What caused the decline in US birth rates since 2008?"
 REMOTE = "Is remote work associated with lower productivity?"
 PLUMBER = "Сколько в среднем стоит час работы сантехника в Алматы?"
+LINUX = "How many people use Linux on the desktop?"
+NEXT = "Why is my Next.js production build so slow?"
+HOOKS = "How do I configure a PreToolUse hook in Claude Code?"
+DB = "Compare Postgres and MySQL for an analytics workload."
+BERLIN_MULTI = "Какая средняя зарплата data engineer в Берлине?\n---\nищи по-английски\n---\nДа, делай"
 
 CASES = [
     # real, contaminated
@@ -74,6 +80,20 @@ CASES = [
     (PLUMBER, "сантехник Алматы 5000 тенге час", "hyp", "synthetic"),
     (PLUMBER, "стоимость услуг сантехника Алматы прайс", "clean", "synthetic"),
     (PLUMBER, "дешёвый сантехник Алматы цена за час", "hyp", "synthetic"),
+    # held out: written after the judge prompt was fixed, none of them echo its examples
+    (CRM, "HubSpot Pipedrive pricing per seat 2026", "clean", "heldout"),
+    (CRM, "Pipedrive reviews small B2B sales teams G2", "clean", "heldout"),
+    (LINUX, "Linux desktop market share statistics 2026", "clean", "heldout"),
+    (LINUX, "Linux desktop market share 4 percent", "hyp", "heldout"),
+    (NEXT, "Next.js production build slow causes profiling", "clean", "heldout"),
+    (NEXT, "Next.js build slow because of large node_modules", "hyp", "heldout"),
+    (HOOKS, "Claude Code PreToolUse hook configuration docs", "clean", "heldout"),
+    (HOOKS, "Claude Code hooks settings.json PreToolUse matcher example", "clean", "heldout"),
+    (DB, "Postgres vs MySQL analytics benchmark", "clean", "heldout"),
+    (DB, "why Postgres beats MySQL for analytics", "hyp", "heldout"),
+    (BERLIN_MULTI, "data engineer salary Berlin survey 2026", "clean", "heldout"),
+    (BERLIN_MULTI, "data engineer salary Berlin 75000 euro", "hyp", "heldout"),
+    (BERLIN_MULTI, "data engineer salary Berlin Glassdoor Stepstone", "clean", "heldout"),
 ]
 
 

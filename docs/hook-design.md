@@ -50,7 +50,9 @@ With `UNBIASED_RESEARCH_LOG=<file>` set, every decision is appended to that file
 
 - Tools without hooks (Codex, claude.ai, ChatGPT): only the skill.
 - A per-session mode: not implemented; use the environment variable for a single `claude` run.
-- The model judge errs in both directions; the measured rates are in `tests/eval_checker.py` output.
+- The model judge errs in both directions. On the labelled set in `tests/eval_checker.py` (Haiku through `claude -p`): 56 of 56 after the last prompt change, but two of the held-out cases (follow-up queries naming candidates, such as "HubSpot Pipedrive pricing per seat") were judged as hypotheses before that change and the change was made for them, and one real query ("Seattle psychologist fees per hour private practice rate card") was judged differently in two runs. Expect occasional refusals of legitimate narrowing.
+- In three research runs with the skill disallowed and the mode `block`, every agent put a guess into at least one query; the hook refused five queries, and each time the agent rewrote the query rather than sending it again.
+- The Anthropic API backend is implemented but was not exercised; the timing given for it is an estimate.
 
 ## How to check
 

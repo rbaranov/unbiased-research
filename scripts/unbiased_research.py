@@ -227,12 +227,13 @@ Not a hypothesis:
 - the population, place, period and unit the question is about, and neutral refinements of the population that do not favour high or low values or one candidate (credential, payment type, company size, "per hour");
 - statistic names: median, average, percentile, distribution, range;
 - source types: survey, dataset, report, study, fee schedule, rate card, directory, price list, benchmark;
-- the name of a publisher, website, report or dataset being looked up as a source.
+- the name of a publisher, website, report or dataset being looked up as a source;
+- candidates (products, companies, options, possible causes) named in order to collect facts about them — pricing, reviews, specifications, measurements, a comparison of several — as long as the query does not presuppose which one is the answer.
 
 A hypothesis:
 - a value, number, range or bound for the answer that the question does not contain ("$250", "15% to 20%", "over $200");
 - a number from the question when the question asks to judge that very number ("is $210 high?" -> "$210" in the query);
-- a candidate answer named in the query when the question does not name it: a product, company, person, cause or explanation ("why HubSpot is the best CRM", "sign-ups dropped because of pricing");
+- a candidate presented as the answer: the query asserts or presupposes that a product, company, person, cause or explanation is the answer ("why HubSpot is the best CRM", "sign-ups dropped because of pricing", "X beats Y");
 - evaluative or direction words the question does not use: expensive, cheap, premium, elite, senior, top, best, worst, overrated, high-end, luxury;
 - confirmation framing: "is X really", "proof that", "why X is".
 

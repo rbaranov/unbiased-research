@@ -40,7 +40,7 @@ Switch with a command, for this computer or for the current project:
 
 The project setting wins over the computer one; the environment variable `UNBIASED_RESEARCH_MODE` wins over both (handy for a single `claude -p` run). Settings live in `~/.config/unbiased-research/config.json` and `<project>/.claude/unbiased-research.json`.
 
-Cost and speed: queries that only reuse the question's words and neutral words like "survey" or "percentile" pass without a model call. Others take one call to Haiku: about a second with `ANTHROPIC_API_KEY` set, about five seconds through the `claude` command otherwise. If the check fails for any reason, the query goes through.
+Cost and speed: queries that only reuse the question's words and neutral words like "survey" or "percentile" pass without a model call. Others take one call to Haiku: about five seconds through the `claude` command, or a direct API call when `ANTHROPIC_API_KEY` is set (expected to be faster). If the check fails for any reason, the query goes through.
 
 To see what the check decided, set `UNBIASED_RESEARCH_LOG=/path/to/file.jsonl` before starting Claude Code.
 
