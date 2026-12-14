@@ -21,4 +21,6 @@ The agent may load the skill by itself on questions like "what do the top 10% of
 
 ## License
 
-MIT
+© 2026 rbaranov. Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may copy, adapt and redistribute it, including commercially, as long as you credit the author and link to this repository and the license.
+
+Suggested credit: *"unbiased-research" by rbaranov, https://github.com/rbaranov/unbiased-research, CC BY 4.0.*
