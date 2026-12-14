@@ -1,0 +1,28 @@
+{
+  "description": "unbiased-research: check web-search queries for a smuggled hypothesis (mode off/warn/block, see /unbiased-research:mode)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "[Ss]earch|[Ff]etch|[Nn]avigate|[Bb]rows",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/unbiased_research.py\" hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/unbiased_research.py\" prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "unbiased-research",
+  "version": "0.2.0",
+  "description": "Keep guessed answers out of web-search queries: a research skill plus an optional query check (off, warn or block).",
+  "author": { "name": "rbaranov" },
+  "homepage": "https://github.com/rbaranov/unbiased-research",
+  "repository": "https://github.com/rbaranov/unbiased-research",
+  "license": "CC-BY-4.0",
+  "keywords": ["research", "web-search", "bias", "search-smuggling"]
+}
