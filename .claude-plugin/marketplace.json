@@ -1,0 +1,11 @@
+{
+  "name": "unbiased-research",
+  "owner": { "name": "rbaranov" },
+  "plugins": [
+    {
+      "name": "unbiased-research",
+      "source": "./",
+      "description": "Keep guessed answers out of web-search queries: a research skill plus an optional query check (off, warn or block)."
+    }
+  ]
+}
